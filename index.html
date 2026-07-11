@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaKo Qualité-Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bleu-nuit:   #0B1929;
+      --bleu-fonce:  #0F2236;
+      --bleu-moyen:  #1A3A5C;
+      --bleu-vif:    #1E6FBF;
+      --bleu-clair:  #3B9EE8;
+      --blanc:       #F5F9FF;
+      --blanc2:      #E8F1FB;
+      --gris:        #6B8BAD;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── BANDE SUPÉRIEURE ─── */
+    .topbar {
+      background: var(--bleu-fonce);
+      border-bottom: 1px solid rgba(59,158,232,0.2);
+      padding: 11px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-id {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--bleu-clair);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .topbar-date {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--gris);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 72px 36px 52px;
+      max-width: 980px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Signature : barre bleue verticale + halo */
+    .hero::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 56px;
+      bottom: 36px;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--bleu-clair), transparent);
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--bleu-clair);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 9vw, 104px);
+      line-height: 0.9;
+      letter-spacing: 1px;
+      color: var(--blanc);
+      margin-bottom: 6px;
+    }
+    .hero h1 span {
+      color: var(--bleu-clair);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--gris);
+      font-family: 'IBM Plex Mono', monospace;
+      margin-top: 24px;
+      max-width: 460px;
+      line-height: 1.75;
+    }
+
+    /* ─── SÉPARATEUR ─── */
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(59,158,232,0.12);
+      margin: 0 36px;
+    }
+
+    /* ─── SECTION ─── */
+    .section {
+      padding: 52px 36px 72px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(59,158,232,0.1);
+    }
+
+    /* ─── GRILLE DE CARTES ─── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bleu-fonce);
+      border: 1px solid rgba(59,158,232,0.12);
+      padding: 36px 30px 28px;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      border-radius: 2px;
+    }
+    .card:hover {
+      background: var(--bleu-moyen);
+      border-color: rgba(59,158,232,0.4);
+      transform: translateY(-2px);
+    }
+    .card:hover .card-arrow { transform: translate(4px, -4px); }
+
+    /* Barre colorée en haut de chaque carte */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--bleu-clair), transparent);
+    }
+
+    .card-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--bleu-clair);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.5px;
+      line-height: 1.02;
+      color: var(--blanc);
+      margin-bottom: 14px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--gris);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(59,158,232,0.1);
+    }
+
+    .card-status {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 4px 9px;
+      border-radius: 2px;
+      background: rgba(59,158,232,0.12);
+      color: #7EC8F5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #7EC8F5;
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .card-arrow {
+      font-size: 20px;
+      color: var(--gris);
+      transition: transform 0.2s;
+    }
+
+    /* Halo lumineux au survol */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(59,158,232,0.08), transparent 70%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover::after { opacity: 1; }
+
+    /* ─── PIED DE PAGE ─── */
+    footer {
+      border-top: 1px solid rgba(59,158,232,0.1);
+      padding: 22px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    footer p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--gris);
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .hero, .section { padding-left: 20px; padding-right: 20px; }
+      .topbar, footer { padding-left: 20px; padding-right: 20px; }
+      .divider { margin: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BANDE SUPÉRIEURE -->
+  <div class="topbar">
+    <span class="topbar-id">MaKo Industries · Département Qualité-Production</span>
+    <span class="topbar-date" id="date-now">—</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow">Portail interne</p>
+    <h1>MaKo<br><span>Qualité</span><br>Production</h1>
+    <p class="hero-sub">
+      Accès centralisé aux outils du département.<br>
+      Sélectionnez un outil pour l'ouvrir.
+    </p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- OUTILS -->
+  <section class="section">
+    <p class="section-label">Outils disponibles</p>
+    <div class="grid">
+
+      <!-- Standards Qualité -->
+      <a href="https://makostandards.netlify.app" target="_blank" class="card">
+        <span class="card-tag">Qualité · Référence</span>
+        <h2 class="card-title">Standards<br>Qualité MaKo</h2>
+        <p class="card-desc">
+          Fiches de standards de production, spécifications produits
+          et critères de conformité accessibles depuis le terrain via QR code.
+        </p>
+        <div class="card-footer">
+          <span class="card-status"><span class="dot"></span>En ligne</span>
+          <span class="card-arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- Stock Sachets -->
+      <a href="https://mako-stock-sachets.netlify.app" target="_blank" class="card">
+        <span class="card-tag">Production · Emballage</span>
+        <h2 class="card-title">Stock Sachets<br>Conformes</h2>
+        <p class="card-desc">
+          Suivi en temps réel du stock de sachets conformes par marque.
+          Prélèvements, alertes par seuil, conversion en colis
+          et historique par quart de production.
+        </p>
+        <div class="card-footer">
+          <span class="card-status"><span class="dot"></span>En ligne</span>
+          <span class="card-arrow">↗</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- PIED DE PAGE -->
+  <footer>
+    <p>MaKo Industries · Portail Qualité-Production · Usage interne</p>
+    <p id="annee">—</p>
+  </footer>
+
+  <script>
+    function majDate() {
+      const d = new Date();
+      const jours = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+      const mois = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+      const h = d.getHours().toString().padStart(2,'0');
+      const m = d.getMinutes().toString().padStart(2,'0');
+      document.getElementById('date-now').textContent =
+        `${jours[d.getDay()]} ${d.getDate()} ${mois[d.getMonth()]} ${d.getFullYear()} · ${h}:${m}`;
+      document.getElementById('annee').textContent = `© ${d.getFullYear()} MaKo Industries`;
+    }
+    majDate();
+    setInterval(majDate, 30000);
+  </script>
+
+</body>
+</html>
