@@ -53,6 +53,33 @@
       font-size: 11px;
       color: var(--gris);
     }
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 3px;
+      color: var(--gris);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .nav-link:hover {
+      color: var(--blanc);
+      border-color: rgba(59,158,232,0.3);
+      background: rgba(59,158,232,0.1);
+    }
+    .nav-link.active {
+      color: var(--bleu-clair);
+      border-color: rgba(59,158,232,0.4);
+      background: rgba(59,158,232,0.08);
+    }
 
     /* ─── HERO ─── */
     .hero {
@@ -279,6 +306,11 @@
   <!-- BANDE SUPÉRIEURE -->
   <div class="topbar">
     <span class="topbar-id">MaKo Industries · Département Qualité-Production</span>
+    <nav class="topbar-nav">
+      <a href="https://mako-qualite-production.netlify.app" class="nav-link active">🏠 Accueil</a>
+      <a href="https://makostandards.netlify.app" target="_blank" class="nav-link">Standards</a>
+      <a href="https://mako-stock-sachets.netlify.app" target="_blank" class="nav-link">Stock Sachets</a>
+    </nav>
     <span class="topbar-date" id="date-now">—</span>
   </div>
 
